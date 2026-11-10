@@ -1,0 +1,18 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "sebastianvolling-portfolio",
+  "compatibility_date": "2025-06-01",
+
+  // Only dist/ is served. "npm run deploy" copies the site files there, so .git,
+  // node_modules, scratch folders and scripts never reach the edge. The repo root
+  // stays untouched so GitHub Pages keeps working if the account is reinstated.
+  "assets": {
+    "directory": "./dist"
+  },
+
+  // Custom domains: wrangler provisions the managed DNS records on deploy.
+  "routes": [
+    { "pattern": "sebastianvolling.com", "custom_domain": true },
+    { "pattern": "www.sebastianvolling.com", "custom_domain": true }
+  ]
+}

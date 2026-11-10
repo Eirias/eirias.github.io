@@ -10,3 +10,8 @@ CLAUDE.md
 inspiration/
 github-profile/
 .playwright-mcp/
+
+# Cloudflare Worker build
+node_modules/
+dist/
+.wrangler/
