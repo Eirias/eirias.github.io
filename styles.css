@@ -176,6 +176,35 @@ a { color: inherit; text-decoration: none; }
 .card__links a { font-family: var(--mono); font-size: 12px; color: var(--accent); transition: opacity .15s ease; }
 .card__links a:hover { opacity: .65; }
 
+/* mobile vs. other split: a ruled label per kind, and compact rows for the non-mobile products */
+.kind-label { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; font-family: var(--mono); margin: 4px 0 22px; }
+.kind-label::after { content: ""; flex: 1; min-width: 24px; height: 1px; background: var(--border); order: 1; }
+.kind-label__name { font-size: 12.5px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+.kind-label__sub { font-size: 12px; color: var(--muted); }
+.kind-label__jump { order: 2; font-size: 12px; color: var(--muted); transition: color .15s ease; }
+.kind-label__jump:hover { color: var(--accent); }
+.kind-label--minor { margin-top: 56px; margin-bottom: 14px; scroll-margin-top: 80px; }
+.kind-label--minor .kind-label__name { color: var(--muted); }
+.minis { border: 1px solid var(--border); border-radius: 12px; background: var(--surface); overflow: hidden; }
+.mini {
+  display: grid; grid-template-columns: 112px 250px 1fr 180px; align-items: baseline; gap: 6px 20px;
+  padding: 14px 18px; border-top: 1px solid var(--border); color: inherit; transition: background .15s ease;
+}
+.mini:first-child { border-top: none; }
+.mini:hover { background: var(--surface-2); }
+.mini__thumb { width: 112px; height: 63px; object-fit: cover; align-self: center; border-radius: 7px; border: 1px solid var(--border); background: var(--surface-2); }
+.mini__head { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.mini__name { font-size: 14.5px; font-weight: 600; }
+.mini__kind { font-family: var(--mono); font-size: 11px; color: var(--muted); }
+.mini__desc { font-size: 13px; color: var(--text-soft); }
+.mini__go { font-family: var(--mono); font-size: 12px; color: var(--accent); white-space: nowrap; justify-self: end; }
+@media (max-width: 1100px) {
+  .mini { grid-template-columns: 96px 1fr; align-items: center; }
+  .mini__thumb { width: 96px; height: 54px; }
+  .mini__desc, .mini__go { grid-column: 1 / -1; }
+  .mini__go { justify-self: start; }
+}
+
 /* ───────────── skills ───────────── */
 .skillgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; }
 .skillcol { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 18px; box-shadow: var(--shadow); }
@@ -272,7 +301,8 @@ a { color: inherit; text-decoration: none; }
 @media print {
   .lightbox, .termbar, .nav, .resume-btn, .cursor { display: none !important; }
   .layout { display: block; }
-  .card, .job, .skillcol, .stat, .contact-link { break-inside: avoid; }
+  .card, .job, .skillcol, .stat, .contact-link, .mini { break-inside: avoid; }
+  .kind-label__jump { display: none; }
   .section { break-before: page; }
   .section:first-of-type { break-before: auto; }
   a { text-decoration: none; }

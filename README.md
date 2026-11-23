@@ -9,7 +9,7 @@ No build step, no frameworks — just `index.html`, `styles.css`, `main.js`.
   defaults to EN on first visit.
 - **Light + Dark theme** — toggle in the top bar, persisted, respects
   `prefers-color-scheme` on first visit.
-- **Sections:** summary · experience · projects (own products + client work) · skills · contact.
+- **Sections:** summary · experience · projects (mobile apps: own products, client work, earlier work; then compact rows for other web and desktop products) · skills · contact.
 - Sticky sidebar nav with scroll-spy, fully responsive (sidebar collapses on mobile).
 - Content sourced from CV + itropical-live-solutions.com. App Store / Google Play /
   website links are live.
