@@ -196,6 +196,8 @@
     var has = buildShots(a, media);
     if (has) panel.appendChild(media);
     panel.classList.toggle("no-media", !has);
+    var first = a.querySelector(".shots img");
+    panel.classList.toggle("wide", !!first && Number(first.getAttribute("width")) > Number(first.getAttribute("height")));
     closeBtn.textContent = isDe() ? "Schließen" : "Close";
     panel.scrollTop = 0;
   }
