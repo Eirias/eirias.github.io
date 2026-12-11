@@ -164,6 +164,8 @@ p { text-wrap: pretty; }
 .card__titlewrap { display: flex; flex-direction: column; min-width: 0; }
 .card__title { font-size: 17px; font-weight: 500; }
 .card__year { font-family: var(--mono); font-size: 12px; color: var(--muted); white-space: nowrap; }
+.card__meta { font-family: var(--mono); font-size: 12px; color: var(--muted); margin-top: 10px; }
+.card__meta + .card__desc { margin-top: 4px; }
 .card__desc { font-size: 15px; color: var(--text-soft); margin-top: 10px; }
 .card__links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: auto; padding-top: 14px; border-top: 1px solid var(--border); }
 .card > :has(+ .card__links) { margin-bottom: 16px; }
@@ -183,7 +185,8 @@ p { text-wrap: pretty; }
 .cards--rows .card__top { grid-column: 1; grid-row: 1; }
 .cards--rows .card__desc { grid-column: 2; grid-row: 1; margin: 0; }
 .cards--rows .chips { grid-column: 2; grid-row: 2; margin: 0; }
-.cards--rows .shots { grid-column: 1; grid-row: 2; margin: 4px 0 0; }
+.cards--rows .card__meta { grid-column: 1; grid-row: 2; margin: 0; }
+.cards--rows .shots { grid-column: 1; grid-row: 3; margin: 4px 0 0; }
 
 /* mobile vs. other split: a ruled label per kind, and compact rows for the non-mobile products */
 .kind-label { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin: 4px 0 22px; }
@@ -262,7 +265,7 @@ p { text-wrap: pretty; }
   .ctl { min-height: 44px; }
   .main { padding: 32px 22px 0; }
   .cards--rows .card { grid-template-columns: 1fr; }
-  .cards--rows .card__top, .cards--rows .card__desc, .cards--rows .chips, .cards--rows .shots { grid-column: auto; grid-row: auto; }
+  .cards--rows .card__top, .cards--rows .card__meta, .cards--rows .card__desc, .cards--rows .chips, .cards--rows .shots { grid-column: auto; grid-row: auto; }
   .cards--rows .card__desc { margin-top: 6px; }
   .cards--rows .chips { margin-top: 6px; }
   .skillcol { grid-template-columns: 1fr; }
