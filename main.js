@@ -403,5 +403,16 @@
     b.addEventListener("click", function () { openFolder(b); });
   });
 
+  // hero links to an employer (#job-*) open that employer's folder; the experience section is hidden with JS
+  document.addEventListener("click", function (e) {
+    var link = e.target.closest && e.target.closest('.intro a[href^="#job-"]');
+    if (!link) return;
+    var btn = document.querySelector('button.folder[data-job="' + link.getAttribute("href").slice(1) + '"]');
+    if (!btn) return;
+    e.preventDefault();
+    btn.scrollIntoView({ block: "center", behavior: reduceMotion.matches ? "auto" : "smooth" });
+    openFolder(btn);
+  });
+
   syncFromHash();
 })();
