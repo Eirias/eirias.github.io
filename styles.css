@@ -135,7 +135,7 @@ p { text-wrap: pretty; }
 /* ───────────── main ───────────── */
 .main { padding: 56px 56px 0; min-width: 0; }
 .section { padding-bottom: 72px; scroll-margin-top: 56px; }
-.section__title { font-size: clamp(26px, 3vw, 32px); font-weight: 600; line-height: 1.15; letter-spacing: -.02em; margin-bottom: 26px; }
+.section__title { font-size: clamp(26px, 3vw, 32px); font-weight: 600; line-height: 1.15; margin-bottom: 26px; }
 
 .headline { font-size: clamp(32px, 4.4vw, 48px); font-weight: 600; letter-spacing: -.02em; line-height: 1.12; max-width: 20ch; }
 .lede { font-size: 17px; color: var(--text-soft); max-width: 62ch; margin-top: 20px; }
@@ -160,7 +160,7 @@ p { text-wrap: pretty; }
 .job { padding: 22px 0; border-top: 1px solid var(--border); }
 .job:first-child { border-top: none; padding-top: 4px; }
 .job__head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap; }
-.job__co { font-size: 18px; font-weight: 600; }
+.job__co { font-size: 18px; font-weight: 500; }
 .job__date { font-family: var(--mono); font-size: 12px; color: var(--muted); white-space: nowrap; }
 .job__role { font-family: var(--mono); font-size: 12.5px; color: var(--accent); margin-top: 3px; }
 .job__desc { font-size: 15.5px; color: var(--text-soft); margin-top: 10px; max-width: 70ch; }
@@ -185,7 +185,7 @@ p { text-wrap: pretty; }
 .card__icon { width: 44px; height: 44px; border-radius: 11px; object-fit: cover; flex-shrink: 0; border: 1px solid var(--border); background: var(--surface-2); }
 .card__icon--mono { display: grid; place-items: center; font-family: var(--mono); font-weight: 600; font-size: 19px; color: var(--accent); background: var(--accent-bg); border-color: var(--accent-br); }
 .card__titlewrap { display: flex; flex-direction: column; min-width: 0; }
-.card__title { font-size: 17px; font-weight: 600; }
+.card__title { font-size: 17px; font-weight: 500; }
 .card__year { font-family: var(--mono); font-size: 11.5px; color: var(--muted); white-space: nowrap; }
 .card__desc { font-size: 14.5px; color: var(--text-soft); margin-top: 10px; flex: 1; }
 .card__links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--border); }
@@ -206,6 +206,7 @@ p { text-wrap: pretty; }
 .kind-label__jump { order: 2; font-size: 12px; color: var(--muted); transition: color .15s var(--ease); }
 .kind-label--minor { margin-top: 56px; margin-bottom: 14px; scroll-margin-top: 80px; }
 .kind-label--minor .kind-label__name { color: var(--muted); }
+.mini:focus-visible { outline-offset: -2px; }
 .minis { border: 1px solid var(--border); border-radius: 12px; background: var(--surface); overflow: hidden; }
 .mini {
   display: grid; grid-template-columns: 112px 250px 1fr 180px; align-items: baseline; gap: 6px 20px;
@@ -214,7 +215,7 @@ p { text-wrap: pretty; }
 .mini:first-child { border-top: none; }
 .mini__thumb { width: 112px; height: 63px; object-fit: cover; align-self: center; border-radius: 7px; border: 1px solid var(--border); background: var(--surface-2); }
 .mini__head { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
-.mini__name { font-size: 15.5px; font-weight: 600; }
+.mini__name { font-size: 15.5px; font-weight: 500; }
 .mini__kind { font-family: var(--mono); font-size: 11px; color: var(--muted); }
 .mini__desc { font-size: 14px; color: var(--text-soft); }
 .mini__go { font-family: var(--mono); font-size: 12px; color: var(--accent); white-space: nowrap; justify-self: end; }
@@ -270,7 +271,6 @@ p { text-wrap: pretty; }
   .termbar__path { font-size: 11px; }
   .stats { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
   .stat { padding: 14px 10px; }
-  .stat__key { overflow-wrap: anywhere; }
   .stat__num { font-size: 24px; }
   .job__head { gap: 4px; }
 }
