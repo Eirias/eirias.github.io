@@ -293,6 +293,20 @@
     folderTrigger = null;
   }
 
+  // the same zoom as the app sheet: grow from the tapped icon into the folder view
+  function zoomFrom(from, el) {
+    if (!from || reduceMotion.matches || !el.animate) return;
+    var icon = from.querySelector(".fold, .ico") || from;
+    var a = icon.getBoundingClientRect();
+    var b = el.getBoundingClientRect();
+    if (!b.width || !b.height) return;
+    var s = Math.max(a.width / b.width, 0.06);
+    el.animate([
+      { transformOrigin: "0 0", transform: "translate(" + (a.left - b.left) + "px," + (a.top - b.top) + "px) scale(" + s + ")", opacity: 0 },
+      { transformOrigin: "0 0", transform: "none", opacity: 1 }
+    ], { duration: 360, easing: "cubic-bezier(0.22, 1, 0.36, 1)" });
+  }
+
   function openFolder(btn) {
     var job = document.getElementById(btn.getAttribute("data-job"));
     if (!job) return;
@@ -327,7 +341,9 @@
     [h, meta, text, box, close].forEach(function (n) { folderPanel.appendChild(n); });
 
     Array.prototype.forEach.call(screenEl.children, function (c) { if (c !== folderPanel) c.inert = true; });
+    var wasHidden = folderPanel.hidden;
     folderPanel.hidden = false;
+    if (wasHidden) zoomFrom(btn, folderPanel);
     folderTrigger = btn;
     btn.setAttribute("aria-expanded", "true");
     close.focus();
@@ -368,6 +384,7 @@
     back.textContent = isDe() ? "Zurück" : "Back";
     back.addEventListener("click", function () { if (parent) openFolder(parent); });
     [h, box, back].forEach(function (x) { folderPanel.appendChild(x); });
+    zoomFrom(link, folderPanel);
     back.focus();
   }
 
