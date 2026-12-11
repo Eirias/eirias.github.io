@@ -142,7 +142,8 @@ img.ico.shot { object-position: top center; }
 
 .own { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
 .own .ico { width: 104px; height: 104px; max-width: none; box-shadow: 0 0 0 1px rgba(0,0,0,.12), 0 6px 14px rgba(43,43,43,.18); }
-.own .mono { white-space: nowrap; }
+/* app tiles in the device show only the name, like the folders; platform and year are in the sheet */
+.fopen .box .mono { display: none; }
 
 .folders { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px 8px; margin-bottom: 14px; }
 .folders .n { font-size: 13px; line-height: 1.25; text-align: center; }
