@@ -1,0 +1,7 @@
+# Deliberate brand choice (E1, R39): the cream ground with an olive accent is Sebastian's own
+# private palette (Olive Green / Sage / Ivory / Sand / Charcoal), named in styles.css and used
+# unchanged on the live site and on his CV PDFs. It is not a copied cream and terracotta default.
+# The detectors report it under three ids.
+SD1
+SD9
+cream-palette

@@ -1,0 +1,9 @@
+Self-hosted fonts, both under the SIL Open Font License 1.1 (https://openfontlicense.org).
+
+SourceSerif4-latin-wght.woff2
+  Source Serif 4 (c) Adobe, variable (wght), Latin subset (covers German umlauts and the sharp s).
+  Obtained from the npm package @fontsource-variable/source-serif-4 5.3.2.
+
+JetBrainsMono-latin-wght.woff2
+  JetBrains Mono (c) JetBrains s.r.o., variable (wght), Latin subset.
+  Obtained from the npm package @fontsource-variable/jetbrains-mono 5.3.1.
