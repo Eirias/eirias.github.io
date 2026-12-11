@@ -275,6 +275,11 @@
     if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     var link = e.target.closest && e.target.closest("a[href^='#']");
     if (!link || link.closest("#projekt-details")) return;
+    if (link.hasAttribute("data-sub") && folderPanel && folderPanel.contains(link)) {
+      e.preventDefault();
+      openSub(link);
+      return;
+    }
     var slug = slugOf(link);
     if (!slug) return;
     e.preventDefault();
@@ -337,6 +342,44 @@
     folderTrigger = btn;
     btn.setAttribute("aria-expanded", "true");
     close.focus();
+  }
+
+  // a group inside a folder (for example Hermes: Android app and web tool) opens in place, "Back" returns to the folder
+  function makeApp(slug) {
+    var art = projects[slug];
+    var a = document.createElement("a");
+    a.className = "app";
+    a.href = "#" + slug;
+    var ico = art.querySelector(".proj__head .ico").cloneNode(true);
+    ico.removeAttribute("loading");
+    ico.setAttribute("width", "76");
+    ico.setAttribute("height", "76");
+    var n = document.createElement("span");
+    n.className = "n";
+    n.textContent = art.querySelector("h3").textContent;
+    var m = document.createElement("span");
+    m.className = "mono";
+    m.textContent = art.querySelector(".meta").textContent.split(" · ")[0];
+    [ico, n, m].forEach(function (x) { a.appendChild(x); });
+    return a;
+  }
+
+  function openSub(link) {
+    var parent = folderTrigger;
+    folderPanel.textContent = "";
+    var h = document.createElement("h3");
+    h.id = "folder-title";
+    h.textContent = link.querySelector(".n").textContent;
+    var box = document.createElement("div");
+    box.className = "box";
+    link.getAttribute("data-sub").split(/\s+/).forEach(function (slug) { if (projects[slug]) box.appendChild(makeApp(slug)); });
+    var back = document.createElement("button");
+    back.type = "button";
+    back.className = "btn";
+    back.textContent = isDe() ? "Zurück" : "Back";
+    back.addEventListener("click", function () { if (parent) openFolder(parent); });
+    [h, box, back].forEach(function (x) { folderPanel.appendChild(x); });
+    back.focus();
   }
 
   // folders are links to their job row without script; with script they are buttons

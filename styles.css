@@ -73,6 +73,8 @@ img { max-width: 100%; }
   display: flex; align-items: center; justify-content: space-between;
   height: 56px; font-size: 15px; color: var(--text-soft);
   background: var(--bg);
+  /* the bar sits in .wrap; paint its background to both viewport edges */
+  box-shadow: 0 0 0 100vmax var(--bg); clip-path: inset(0 -100vmax);
   border-bottom: 1px solid transparent;
 }
 .top nav { display: flex; gap: 28px; }
@@ -96,7 +98,7 @@ img { max-width: 100%; }
 .btn:active, .lang:active { transform: scale(.97); }
 
 /* ───────────── header and device ───────────── */
-.hero { display: grid; grid-template-columns: 400px minmax(0, 1fr); gap: 56px; align-items: center; padding: 24px 0 56px; }
+.hero { display: grid; grid-template-columns: 400px minmax(0, 1fr); gap: 56px; align-items: start; padding: 24px 0 56px; }
 
 .intro h1 { font-size: 44px; line-height: 1.1; letter-spacing: -.02em; }
 .intro .role { margin-top: 8px; font-size: 19px; color: var(--text-soft); }
@@ -338,3 +340,6 @@ img.ico.shot { object-position: top center; }
   html { scroll-behavior: auto; }
   * { transition: none !important; animation: none !important; }
 }
+
+/* with script the experience lives in the iPad folders (company, dates, role, text); without script the list stays */
+.js #erfahrung { display: none; }

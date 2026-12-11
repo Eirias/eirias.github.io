@@ -35,7 +35,6 @@
   <div class="top">
     <nav aria-label="Sections" data-en-label="Sections" data-de-label="Abschnitte">
       <a href="#projekte" class="nav__link" data-en="Projects" data-de="Projekte">Projects</a>
-      <a href="#erfahrung" class="nav__link" data-en="Experience" data-de="Erfahrung">Experience</a>
       <a href="#kenntnisse" class="nav__link" data-en="Skills" data-de="Kenntnisse">Skills</a>
       <a href="#kontakt" class="nav__link" data-en="Contact" data-de="Kontakt">Contact</a>
     </nav>
@@ -55,7 +54,7 @@
           <a id="resume-link" class="btn" href="assets/cv/CV-EN.pdf" download data-en="CV" data-de="Lebenslauf">CV</a>
         </div>
         <p class="links">
-          <a href="https://cal.com/sebastian-volling/15min" target="_blank" rel="noopener noreferrer" data-en="Book an intro call" data-de="Kennenlerngespräch buchen">Book an intro call</a>
+          <a href="https://cal.com/sebastian-volling/15min" target="_blank" rel="noopener noreferrer" data-en="Book a call" data-de="Book a call">Book a call</a>
           <a href="https://www.linkedin.com/in/sebastian-volling" target="_blank" rel="noopener">LinkedIn</a>
           <a href="https://github.com/eirias" target="_blank" rel="noopener">GitHub</a>
         </p>
@@ -138,7 +137,7 @@
           <li><a class="app" href="#linde"><img class="ico" src="assets/icons/linde.jpg" alt="" width="56" height="56" loading="lazy" /><span class="n">Linde Installation App</span><span class="mono">iOS</span></a></li>
           <li><a class="app" href="#checkin"><img class="ico shot" src="assets/screenshots/checkin/01.webp" alt="" width="56" height="56" loading="lazy" /><span class="n">CheckIn App</span><span class="mono">iOS</span></a></li>
           <li><a class="app" href="#aviatar"><img class="ico" src="assets/icons/aviatar.png" alt="" width="56" height="56" loading="lazy" /><span class="n">AVIATAR</span><span class="mono">Backend</span></a></li>
-          <li><a class="app" href="#hermes"><img class="ico" src="assets/icons/hermes.png" alt="" width="56" height="56" loading="lazy" /><span class="n">Hermes · Last Mile</span><span class="mono" data-en="Android, web, backend" data-de="Android, Web, Backend">Android, web, backend</span></a></li>
+          <li><a class="app subgroup" href="#hermes" data-sub="hermes-android hermes-web"><span class="ico fold" aria-hidden="true"><img src="assets/icons/hermes.png" alt="" width="16" height="16" /><img src="assets/screenshots/hermes-android/04.webp" alt="" width="16" height="16" /></span><span class="n">Hermes · Last Mile</span><span class="mono" data-en="Android, web" data-de="Android, Web">Android, web</span></a></li>
           <li><a class="app" href="#push-service"><span class="ico" aria-hidden="true">PS</span><span class="n">Push-Service</span><span class="mono" data-en="Backend, iOS framework" data-de="Backend, iOS-Framework">Backend, iOS framework</span></a></li>
           <li><a class="app" href="#latflashcards"><span class="ico" aria-hidden="true">LF</span><span class="n">LATFlashCards</span><span class="mono" data-en="iOS, Android" data-de="iOS, Android">iOS, Android</span></a></li>
         </ul>
@@ -222,7 +221,7 @@
       <p data-en="Fully remote, worldwide. Open to senior iOS, tech-lead and full-stack-Swift roles, and to freelance work. The fastest way to reach me is email."
          data-de="Ich arbeite remote und bin offen für eine Festanstellung oder Freelance-Projekte als Senior iOS Engineer oder Tech Lead, gern auch mit Backend-Entwicklung in Swift. Am schnellsten geht es per E-Mail.">Fully remote, worldwide. Open to senior iOS, tech-lead and full-stack-Swift roles, and to freelance work. The fastest way to reach me is email.</p>
       <div class="contact-links">
-        <a class="contact-link" href="https://cal.com/sebastian-volling/15min" target="_blank" rel="noopener noreferrer"><span class="contact-link__a" aria-hidden="true">→</span><span class="contact-link__t" data-en="Book an intro call" data-de="Kennenlerngespräch buchen">Book an intro call</span></a>
+        <a class="contact-link" href="https://cal.com/sebastian-volling/15min" target="_blank" rel="noopener noreferrer"><span class="contact-link__a" aria-hidden="true">→</span><span class="contact-link__t" data-en="Book a call" data-de="Book a call">Book a call</span></a>
         <a class="contact-link" href="mailto:sebastian.volling@icloud.com"><span class="contact-link__a" aria-hidden="true">→</span><span class="contact-link__t" data-en="Email" data-de="E-Mail">Email</span></a>
         <a class="contact-link" href="https://www.linkedin.com/in/sebastian-volling" target="_blank" rel="noopener"><span class="contact-link__a" aria-hidden="true">→</span><span class="contact-link__t">LinkedIn</span></a>
         <a class="contact-link" href="https://github.com/eirias" target="_blank" rel="noopener"><span class="contact-link__a" aria-hidden="true">→</span><span class="contact-link__t">GitHub</span></a>
@@ -440,6 +439,35 @@
         <p class="desc" data-en="Last-mile delivery for Hermes: a Kotlin Android driver app and the TypeScript dashboard behind it, on a Kotlin Spring Boot API. AWS &amp; Terraform infrastructure." data-de="Android-App für Hermes-Zusteller in Kotlin, Dashboard in TypeScript und die gemeinsame API mit Kotlin Spring Boot entwickelt. Infrastruktur auf AWS mit Terraform.">Last-mile delivery for Hermes: a Kotlin Android driver app and the TypeScript dashboard behind it, on a Kotlin Spring Boot API. AWS &amp; Terraform infrastructure.</p>
         <p class="mono tech">Kotlin · TypeScript · AWS · Terraform · Gradle</p>
         <p class="links"><span class="avail" data-en="Internal only" data-de="Nur intern">Internal only</span></p>
+        <p class="back"><a href="#projekte" data-en="Back to the projects" data-de="Zurück zu den Projekten">Back to the projects</a></p>
+      </article>
+
+      <article class="proj" id="hermes-android" data-per="2">
+        <header class="proj__head"><img class="ico" src="assets/icons/hermes.png" alt="" width="72" height="72" loading="lazy" /><div><h3>MultiApp</h3><p class="mono meta" data-en="Android · Hermes, at Lufthansa Industry Solutions · 2018 to 2022" data-de="Android · Hermes, bei Lufthansa Industry Solutions · 2018 bis 2022">Android · Hermes, at Lufthansa Industry Solutions · 2018 to 2022</p></div></header>
+        <p class="desc" data-en="Start app on the Zebra scanners in the Hermes depots. Staff sign in by scanning the location and their badge, then open the Hermes apps they are allowed to use. Settings for language, brightness and volume." data-de="Start-App auf den Zebra-Scannern in den Hermes-Depots. Mitarbeiter melden sich mit einem Scan von Standort und Ausweis an und öffnen dann die Hermes-Apps, für die sie freigeschaltet sind. Dazu Einstellungen für Sprache, Helligkeit und Lautstärke.">Start app on the Zebra scanners in the Hermes depots. Staff sign in by scanning the location and their badge, then open the Hermes apps they are allowed to use. Settings for language, brightness and volume.</p>
+        <p class="mono tech">Kotlin · Android · Zebra TC75x · Barcode · QR</p>
+        <p class="links"><span class="avail" data-en="Internal only" data-de="Nur intern">Internal only</span></p>
+        <div class="shots">
+          <img src="assets/screenshots/hermes-android/01.webp" alt="MultiApp screenshot 1" width="222" height="378" loading="lazy" />
+          <img src="assets/screenshots/hermes-android/02.webp" alt="MultiApp screenshot 2" width="222" height="378" loading="lazy" />
+          <img src="assets/screenshots/hermes-android/03.webp" alt="MultiApp screenshot 3" width="222" height="378" loading="lazy" />
+          <img src="assets/screenshots/hermes-android/04.webp" alt="MultiApp screenshot 4" width="222" height="378" loading="lazy" />
+          <img src="assets/screenshots/hermes-android/05.webp" alt="MultiApp screenshot 5" width="222" height="378" loading="lazy" />
+          <img src="assets/screenshots/hermes-android/06.webp" alt="MultiApp screenshot 6" width="222" height="378" loading="lazy" />
+        </div>
+        <p class="back"><a href="#projekte" data-en="Back to the projects" data-de="Zurück zu den Projekten">Back to the projects</a></p>
+      </article>
+
+      <article class="proj" id="hermes-web" data-per="1">
+        <header class="proj__head"><img class="ico" src="assets/icons/hermes.png" alt="" width="72" height="72" loading="lazy" /><div><h3 data-en="Scanner management" data-de="Scanner-Verwaltung">Scanner management</h3><p class="mono meta" data-en="Web · Hermes, at Lufthansa Industry Solutions · 2018 to 2022" data-de="Web · Hermes, bei Lufthansa Industry Solutions · 2018 bis 2022">Web · Hermes, at Lufthansa Industry Solutions · 2018 to 2022</p></div></header>
+        <p class="desc" data-en="Web tool for the depots: register scanners with a QR code, see which device was used when, and manage users with their role and the apps they may open. Prints the user badges." data-de="Web-Tool für die Depots: Scanner per QR-Code registrieren, sehen, welches Gerät wann benutzt wurde, und Benutzer mit Rolle und freigegebenen Apps verwalten. Druckt die Benutzerausweise.">Web tool for the depots: register scanners with a QR code, see which device was used when, and manage users with their role and the apps they may open. Prints the user badges.</p>
+        <p class="mono tech">TypeScript · Kotlin Spring Boot · AWS · Terraform</p>
+        <p class="links"><span class="avail" data-en="Internal only" data-de="Nur intern">Internal only</span></p>
+        <div class="shots">
+          <img src="assets/screenshots/hermes-web/01.webp" alt="Scanner management screenshot 1" width="388" height="544" loading="lazy" />
+          <img src="assets/screenshots/hermes-web/02.webp" alt="Scanner management screenshot 2" width="388" height="302" loading="lazy" />
+          <img src="assets/screenshots/hermes-web/03.webp" alt="Scanner management screenshot 3" width="388" height="414" loading="lazy" />
+        </div>
         <p class="back"><a href="#projekte" data-en="Back to the projects" data-de="Zurück zu den Projekten">Back to the projects</a></p>
       </article>
 
