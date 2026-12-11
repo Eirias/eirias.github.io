@@ -2,7 +2,7 @@
   "name": "sebastianvolling-portfolio",
   "private": true,
   "scripts": {
-    "build": "rm -rf dist && mkdir dist && cp -R index.html styles.css main.js _headers assets dist/",
+    "build": "rm -rf dist && mkdir dist && cp -R index.html styles.css main.js _headers assets .slop-ignore .assetsignore dist/",
     "deploy": "npm run build && wrangler deploy"
   },
   "devDependencies": {
