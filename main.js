@@ -132,7 +132,7 @@
   var current = null;      // slug shown now
   var trigger = null;      // element that opened the sheet
   var fromHistory = false; // closed by back/forward, do not touch history again
-  var deviceMq = window.matchMedia("(min-width: 1181px)");
+  var deviceMq = window.matchMedia("(min-width: 1260px)");
 
   function place() {
     var screenEl = document.getElementById("screen");
