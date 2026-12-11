@@ -77,7 +77,9 @@ img { max-width: 100%; }
   box-shadow: 0 0 0 100vmax var(--bg); clip-path: inset(0 -100vmax);
   border-bottom: 1px solid transparent;
 }
-.top nav { display: flex; gap: 28px; }
+.brand { font-size: 16px; font-weight: 500; color: var(--text); text-decoration: none; opacity: 0; visibility: hidden; transition: opacity .2s var(--ease), visibility .2s; }
+.top.scrolled .brand { opacity: 1; visibility: visible; }
+html:not(.js) .brand { opacity: 1; visibility: visible; }
 .nav__link { padding: 10px 0; }
 .nav__link.is-active { color: var(--accent); }
 .lang {
@@ -209,11 +211,6 @@ img.ico.shot { object-position: top center; }
 .skills dt { color: var(--text); font-weight: 500; }
 .skills dd { color: var(--text-soft); }
 
-.contact p { font-size: 17px; color: var(--text-soft); max-width: 62ch; }
-.contact-links { margin-top: 20px; display: grid; gap: 2px; justify-items: start; font-size: 16px; }
-.contact-link { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: 0 8px; padding: 8px 0; }
-.contact-link__a { color: var(--accent); }
-.contact-link__t { text-decoration: underline; text-decoration-color: var(--line-2); text-underline-offset: 3px; }
 
 .foot { padding: 24px 0 40px; border-top: 1px solid var(--line); font-size: 13px; color: var(--muted); }
 
@@ -295,8 +292,6 @@ img.ico.shot { object-position: top center; }
 @media (max-width: 700px) {
   body { font-size: 16px; }
   .wrap { padding: 0 max(16px, env(safe-area-inset-right)) 0 max(16px, env(safe-area-inset-left)); }
-  .top nav { display: none; }
-  .top { justify-content: flex-end; }
   .btn { min-height: 44px; }
   .lang { min-height: 44px; }
   .hero { padding: 8px 0 40px; }
@@ -313,7 +308,7 @@ img.ico.shot { object-position: top center; }
   .folders { grid-template-columns: 1fr 1fr; gap: 12px 8px; }
   .folders .app { flex-direction: row; align-items: center; text-align: left; gap: 10px; }
   .folders .t { align-items: flex-start; min-width: 0; }
-  .folders .n { margin-top: 0; white-space: normal; font-size: 14px; }
+  .folders .n { margin-top: 0; white-space: normal; font-size: 14px; text-align: left; }
   .folders .n br { display: none; }
   .fold { width: 56px; height: 56px; padding: 6px; border-radius: 14px; grid-auto-rows: 12px; gap: 4px; }
   .fold img, .fold i { width: 12px; height: 12px; border-radius: 3px; }

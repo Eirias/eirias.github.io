@@ -81,26 +81,15 @@
     });
   }
 
-  /* ---------- nav scrollspy ---------- */
-  var links = Array.prototype.slice.call(document.querySelectorAll(".nav__link"));
-  var sections = links
-    .map(function (l) { return document.querySelector(l.getAttribute("href")); })
-    .filter(Boolean);
-
-  if ("IntersectionObserver" in window && sections.length) {
-    var observer = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (entry.isIntersecting) {
-          var id = entry.target.id;
-          links.forEach(function (l) {
-            var on = l.getAttribute("href") === "#" + id;
-            l.classList.toggle("is-active", on);
-            if (on) l.setAttribute("aria-current", "true"); else l.removeAttribute("aria-current");
-          });
-        }
-      });
-    }, { rootMargin: "-45% 0px -50% 0px", threshold: 0 });
-    sections.forEach(function (s) { observer.observe(s); });
+  /* ---------- top bar: the name appears once the big name has scrolled away ---------- */
+  var topBar = document.querySelector(".top");
+  var bigName = document.querySelector(".intro h1");
+  if (topBar && bigName && "IntersectionObserver" in window) {
+    new IntersectionObserver(function (entries) {
+      topBar.classList.toggle("scrolled", !entries[0].isIntersecting);
+    }, { rootMargin: "-56px 0px 0px 0px", threshold: 0 }).observe(bigName);
+  } else if (topBar) {
+    topBar.classList.add("scrolled");
   }
 
   /* ---------- footer year ---------- */
