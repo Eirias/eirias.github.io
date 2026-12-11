@@ -16,15 +16,46 @@
       var val = nodes[i].getAttribute("data-" + lang);
       if (val != null) nodes[i].innerHTML = val;
     }
+    // the language button names the language it switches to
     var label = document.getElementById("lang-label");
-    if (label) label.textContent = lang.toUpperCase();
+    var btn = document.getElementById("lang-toggle");
+    var target = lang === "de" ? "en" : "de";
+    if (label) {
+      label.textContent = target === "de" ? "Deutsch" : "English";
+      label.setAttribute("lang", target);
+    }
+    if (btn) {
+      var txt = lang === "de" ? "Zu Englisch wechseln" : "Switch to German";
+      btn.setAttribute("aria-label", txt);
+      btn.setAttribute("title", txt);
+    }
+
+    // description of the page in the chosen language
+    var desc = document.querySelector('meta[name="description"]');
+    if (desc) {
+      if (!desc.hasAttribute("data-en")) desc.setAttribute("data-en", desc.getAttribute("content"));
+      var d = desc.getAttribute("data-" + lang);
+      if (d != null) desc.setAttribute("content", d);
+    }
+
+    // screenshot thumbnails: alt text "Name screenshot N" or "Screenshot N von Name"
+    var imgs = document.querySelectorAll(".shots__thumb img");
+    for (var j = 0; j < imgs.length; j++) {
+      var im = imgs[j];
+      if (!im.hasAttribute("data-alt-en")) im.setAttribute("data-alt-en", im.getAttribute("alt") || "");
+      var en = im.getAttribute("data-alt-en");
+      var m = /^(.*) screenshot (\d+)$/.exec(en);
+      im.setAttribute("alt", lang === "de" && m ? "Screenshot " + m[2] + " von " + m[1] : en);
+    }
 
     // point CV downloads at the matching-language PDF
     var cv = lang === "de" ? "assets/cv/CV-DE.pdf" : "assets/cv/CV-EN.pdf";
-    ["resume-link", "resume-link-2"].forEach(function (id) {
+    ["resume-link", "resume-link-2", "resume-link-3"].forEach(function (id) {
       var el = document.getElementById(id);
       if (el) el.setAttribute("href", cv);
     });
+
+    document.dispatchEvent(new Event("langchange"));
   }
 
   // default to EN for first-time visitors; saved choice still wins
@@ -81,6 +112,7 @@
         '<img class="lightbox__img" alt="" />' +
         '<button class="lightbox__nav lightbox__nav--next" type="button" aria-label="Next">›</button>' +
         '<span class="lightbox__count"></span>';
+      labels();
       document.body.appendChild(lb);
       lbImg = lb.querySelector(".lightbox__img");
       lbCount = lb.querySelector(".lightbox__count");
@@ -89,6 +121,16 @@
       lb.querySelector(".lightbox__nav--next").addEventListener("click", function (e) { e.stopPropagation(); step(1); });
       lb.addEventListener("click", function (e) { if (e.target === lb) close(); });
     }
+
+    // lightbox button labels follow the page language
+    function labels() {
+      if (!lb) return;
+      var de = root.getAttribute("lang") === "de";
+      lb.querySelector(".lightbox__close").setAttribute("aria-label", de ? "Schließen" : "Close");
+      lb.querySelector(".lightbox__nav--prev").setAttribute("aria-label", de ? "Zurück" : "Previous");
+      lb.querySelector(".lightbox__nav--next").setAttribute("aria-label", de ? "Weiter" : "Next");
+    }
+    document.addEventListener("langchange", labels);
 
     function render() {
       lbImg.src = gallery[idx];
