@@ -194,6 +194,14 @@ img.ico.shot { object-position: top center; }
 .job .app { width: 116px; }
 .job .app .ico { width: 56px; height: 56px; }
 .job .app .n { font-size: 14px; line-height: 1.3; }
+/* with script the apps live in the iPad folders; the experience list is text only (the hidden list still feeds the folders) */
+.js .job { grid-template-columns: minmax(0, 1fr); }
+.js .job__main { display: grid; grid-template-columns: 170px minmax(0, 1fr); column-gap: 24px; }
+.js .job__main > * { grid-column: 2; }
+.js .job__main > .job__date { grid-column: 1; grid-row: 1 / span 4; margin-top: 4px; }
+@media (max-width: 700px) { .js .job__main { grid-template-columns: minmax(0, 1fr); } .js .job__main > .job__date { grid-column: 1; grid-row: auto; margin-top: 0; } .js .job__main > * { grid-column: 1; } }
+.js .job .apps { display: none; }
+.js .job__text { max-width: 62ch; }
 
 .skills { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 8px 16px; font-size: 16px; }
 .skills dt { color: var(--text); font-weight: 500; }
