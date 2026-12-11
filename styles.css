@@ -229,7 +229,13 @@ p { text-wrap: pretty; }
 .contact-links { display: flex; flex-direction: column; gap: 4px; margin-top: 28px; }
 .contact-link { font-size: 17px; color: var(--text); padding: 12px 14px; min-height: 44px; border-radius: 10px; border: 1px solid transparent; display: flex; gap: 14px; align-items: baseline; transition: background-color .15s var(--ease), border-color .15s var(--ease), color .15s var(--ease); width: fit-content; }
 .contact-link__a { flex: none; width: 1.2em; text-align: left; }
-.contact-link__v { font-family: var(--mono); color: var(--muted); font-size: 13px; }
+.contact-link__t { white-space: nowrap; }
+.contact-link__v { font-family: var(--mono); color: var(--muted); font-size: 13px; overflow-wrap: anywhere; min-width: 0; }
+
+/* narrow phones: tighter gap and side padding so the long address stays on one line in German too */
+@media (max-width: 480px) {
+  .contact-link { gap: 10px; padding-inline: 10px; }
+}
 
 /* ───────────── footer ───────────── */
 .footer { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; padding: 28px 0 40px; border-top: 1px solid var(--border); font-size: 13px; color: var(--muted); }
