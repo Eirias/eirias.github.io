@@ -8,8 +8,9 @@ No build step, no frameworks: just `index.html`, `styles.css`, `main.js`.
 - **Bilingual EN/DE**: toggle in the top bar (`EN/DE`), persisted in `localStorage`,
   defaults to EN on first visit.
 - **Light theme only.**
-- **Sections:** summary · experience · projects (mobile apps: own products, client work, earlier work; then compact rows for other web and desktop products) · skills · contact.
-- Sticky sidebar nav with scroll-spy, fully responsive (sidebar collapses on mobile).
+- **Sections:** header · projects (an iPad home screen: own apps, one folder per employer, a dock with web and Mac products) · experience (one row per job, its projects as icons) · skills · contact.
+- Every project is real text once, in the "Project details" list at the end of `index.html`. Icons link to `#<project>`; with JavaScript the same markup fills a native `<dialog>` sheet (per-project URL hash), without it the links jump to the list.
+- Top bar with section links and scroll-spy; under 700 px the device frame is dropped and the screen becomes a rounded panel.
 - Content sourced from CV + itropical-live-solutions.com. App Store / Google Play /
   website links are live.
 

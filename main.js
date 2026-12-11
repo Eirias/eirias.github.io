@@ -1,12 +1,17 @@
 /* ============================================================
-   Portfolio interactions: language + nav scrollspy.
-   State persists in localStorage. No dependencies.
+   Portfolio interactions: language, nav scrollspy, folders and the
+   project sheet (native <dialog>). State persists in localStorage.
+   No dependencies. Without this file every icon is a plain link to
+   the project's entry in the "Project details" list.
    ============================================================ */
 (function () {
   "use strict";
 
   var root = document.documentElement;
   var STORE_LANG = "sv-lang";
+  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+  function isDe() { return root.getAttribute("lang") === "de"; }
 
   /* ---------- language ---------- */
   function applyLang(lang) {
@@ -15,6 +20,11 @@
     for (var i = 0; i < nodes.length; i++) {
       var val = nodes[i].getAttribute("data-" + lang);
       if (val != null) nodes[i].innerHTML = val;
+    }
+    var labelled = document.querySelectorAll("[data-en-label]");
+    for (var k = 0; k < labelled.length; k++) {
+      var l = labelled[k].getAttribute("data-" + lang + "-label");
+      if (l != null) labelled[k].setAttribute("aria-label", l);
     }
     // the language button names the language it switches to
     var label = document.getElementById("lang-label");
@@ -38,8 +48,8 @@
       if (d != null) desc.setAttribute("content", d);
     }
 
-    // screenshot thumbnails: alt text "Name screenshot N" or "Screenshot N von Name"
-    var imgs = document.querySelectorAll(".shots__thumb img");
+    // screenshot alt text: "Name screenshot N" or "Screenshot N von Name"
+    var imgs = document.querySelectorAll(".proj .shots img");
     for (var j = 0; j < imgs.length; j++) {
       var im = imgs[j];
       if (!im.hasAttribute("data-alt-en")) im.setAttribute("data-alt-en", im.getAttribute("alt") || "");
@@ -50,7 +60,7 @@
 
     // point CV downloads at the matching-language PDF
     var cv = lang === "de" ? "assets/cv/CV-DE.pdf" : "assets/cv/CV-EN.pdf";
-    ["resume-link", "resume-link-2", "resume-link-3"].forEach(function (id) {
+    ["resume-link", "resume-link-2"].forEach(function (id) {
       var el = document.getElementById(id);
       if (el) el.setAttribute("href", cv);
     });
@@ -65,7 +75,7 @@
   var langBtn = document.getElementById("lang-toggle");
   if (langBtn) {
     langBtn.addEventListener("click", function () {
-      var next = root.getAttribute("lang") === "de" ? "en" : "de";
+      var next = isDe() ? "en" : "de";
       applyLang(next);
       localStorage.setItem(STORE_LANG, next);
     });
@@ -83,7 +93,9 @@
         if (entry.isIntersecting) {
           var id = entry.target.id;
           links.forEach(function (l) {
-            l.classList.toggle("is-active", l.getAttribute("href") === "#" + id);
+            var on = l.getAttribute("href") === "#" + id;
+            l.classList.toggle("is-active", on);
+            if (on) l.setAttribute("aria-current", "true"); else l.removeAttribute("aria-current");
           });
         }
       });
@@ -95,84 +107,250 @@
   var yearEl = document.getElementById("year");
   if (yearEl) yearEl.textContent = String(new Date().getFullYear());
 
-  /* ---------- project screenshots: thumbnail strip + lightbox ---------- */
-  (function () {
-    var strips = document.querySelectorAll("[data-shots]");
-    if (!strips.length) return;
+  /* ---------- projects: folders and the project sheet ---------- */
+  var details = document.getElementById("projekt-details");
+  if (!details || typeof HTMLDialogElement !== "function") return;
 
-    var lb, lbImg, lbCount, gallery = [], idx = 0;
+  var projects = {};
+  Array.prototype.forEach.call(details.querySelectorAll(".proj"), function (p) { projects[p.id] = p; });
 
-    function build() {
-      lb = document.createElement("div");
-      lb.className = "lightbox";
-      lb.setAttribute("aria-hidden", "true");
-      lb.innerHTML =
-        '<button class="lightbox__close" type="button" aria-label="Close">✕</button>' +
-        '<button class="lightbox__nav lightbox__nav--prev" type="button" aria-label="Previous">‹</button>' +
-        '<img class="lightbox__img" alt="" />' +
-        '<button class="lightbox__nav lightbox__nav--next" type="button" aria-label="Next">›</button>' +
-        '<span class="lightbox__count"></span>';
-      labels();
-      document.body.appendChild(lb);
-      lbImg = lb.querySelector(".lightbox__img");
-      lbCount = lb.querySelector(".lightbox__count");
-      lb.querySelector(".lightbox__close").addEventListener("click", close);
-      lb.querySelector(".lightbox__nav--prev").addEventListener("click", function (e) { e.stopPropagation(); step(-1); });
-      lb.querySelector(".lightbox__nav--next").addEventListener("click", function (e) { e.stopPropagation(); step(1); });
-      lb.addEventListener("click", function (e) { if (e.target === lb) close(); });
+  function slugOf(link) {
+    var href = link.getAttribute("href") || "";
+    if (href.charAt(0) !== "#") return null;
+    var id = decodeURIComponent(href.slice(1));
+    return projects[id] ? id : null;
+  }
+
+  /* --- the sheet --- */
+  var dlg = document.createElement("dialog");
+  dlg.className = "sheet";
+  dlg.setAttribute("aria-labelledby", "sheet-title");
+  dlg.innerHTML = '<button class="btn close" type="button"></button><div class="sheet__panel"></div>';
+  document.body.appendChild(dlg);
+  var closeBtn = dlg.querySelector(".close");
+  var panel = dlg.querySelector(".sheet__panel");
+  var current = null;      // slug shown now
+  var trigger = null;      // element that opened the sheet
+  var fromHistory = false; // closed by back/forward, do not touch history again
+  var deviceMq = window.matchMedia("(min-width: 1181px)");
+
+  function place() {
+    var screenEl = document.getElementById("screen");
+    if (deviceMq.matches && screenEl) {
+      var r = screenEl.getBoundingClientRect();
+      dlg.classList.add("on-device");
+      dlg.style.cssText = "top:" + r.top + "px;left:" + r.left + "px;width:" + r.width + "px;height:" + r.height + "px;";
+    } else {
+      dlg.classList.remove("on-device");
+      dlg.style.cssText = "";
     }
+  }
 
-    // lightbox button labels follow the page language
-    function labels() {
-      if (!lb) return;
-      var de = root.getAttribute("lang") === "de";
-      lb.querySelector(".lightbox__close").setAttribute("aria-label", de ? "Schließen" : "Close");
-      lb.querySelector(".lightbox__nav--prev").setAttribute("aria-label", de ? "Zurück" : "Previous");
-      lb.querySelector(".lightbox__nav--next").setAttribute("aria-label", de ? "Weiter" : "Next");
-    }
-    document.addEventListener("langchange", labels);
+  function buildShots(article, media) {
+    var shots = article.querySelector(".shots");
+    if (!shots) return false;
+    var imgs = Array.prototype.slice.call(shots.querySelectorAll("img")).map(function (i) { return i.cloneNode(true); });
+    if (!imgs.length) return false;
+    var per = Math.min(Number(article.getAttribute("data-per")) || 2, imgs.length);
+    var box = document.createElement("div");
+    box.className = "shots";
+    box.style.setProperty("--per", String(per));
+    imgs.forEach(function (i) { box.appendChild(i); });
+    media.appendChild(box);
 
+    var page = 0;
+    var pages = Math.ceil(imgs.length / per);
+    var count = document.createElement("span");
+    count.className = "mono";
+    count.setAttribute("aria-live", "polite");
+    var more = null;
     function render() {
-      lbImg.src = gallery[idx];
-      lbCount.textContent = (idx + 1) + " / " + gallery.length;
-      lbCount.style.display = gallery.length > 1 ? "" : "none";
-    }
-    function open(g, i) {
-      if (!lb) build();
-      gallery = g; idx = i;
-      lb.classList.add("is-open");
-      lb.setAttribute("aria-hidden", "false");
-      document.body.style.overflow = "hidden";
-      render();
-    }
-    function close() {
-      if (!lb) return;
-      lb.classList.remove("is-open");
-      lb.setAttribute("aria-hidden", "true");
-      document.body.style.overflow = "";
-    }
-    function step(d) {
-      idx = (idx + d + gallery.length) % gallery.length;
-      render();
-    }
-
-    Array.prototype.forEach.call(strips, function (strip) {
-      var thumbs = Array.prototype.slice.call(strip.querySelectorAll(".shots__thumb"));
-      var urls = thumbs.map(function (t) { return t.getAttribute("data-full"); });
-      if (thumbs.length > 3) {
-        strip.classList.add("shots--more");
-        thumbs[2].setAttribute("data-more", "+" + (thumbs.length - 3));
+      var first = page * per;
+      var last = Math.min(imgs.length, first + per);
+      imgs.forEach(function (im, i) { im.hidden = !(i >= first && i < last); });
+      if (pages > 1) {
+        var de = isDe();
+        var range = last - first > 1 ? (first + 1) + (de ? " und " : " and ") + last : String(last);
+        count.textContent = range + (de ? " von " : " of ") + imgs.length;
+        more.textContent = de ? "Weitere Screenshots zeigen" : "Show more screenshots";
       }
-      thumbs.forEach(function (t, i) {
-        t.addEventListener("click", function () { open(urls, i); });
-      });
-    });
+    }
+    if (pages > 1) {
+      var row = document.createElement("p");
+      row.className = "sheet__more";
+      more = document.createElement("button");
+      more.type = "button";
+      more.className = "btn";
+      more.addEventListener("click", function () { page = (page + 1) % pages; render(); });
+      row.appendChild(count);
+      row.appendChild(more);
+      media.appendChild(row);
+    }
+    render();
+    return true;
+  }
 
-    document.addEventListener("keydown", function (e) {
-      if (!lb || !lb.classList.contains("is-open")) return;
-      if (e.key === "Escape") close();
-      else if (e.key === "ArrowLeft") step(-1);
-      else if (e.key === "ArrowRight") step(1);
+  function build(slug) {
+    var a = projects[slug];
+    panel.textContent = "";
+    var text = document.createElement("div");
+    text.className = "sheet__text";
+    ["proj__head", "desc", "tech", "links"].forEach(function (cls) {
+      var src = a.querySelector("." + cls);
+      if (src) text.appendChild(src.cloneNode(true));
     });
-  })();
+    var h = text.querySelector("h3");
+    if (h) h.id = "sheet-title";
+    panel.appendChild(text);
+    var media = document.createElement("div");
+    media.className = "sheet__media";
+    var has = buildShots(a, media);
+    if (has) panel.appendChild(media);
+    panel.classList.toggle("no-media", !has);
+    closeBtn.textContent = isDe() ? "Schließen" : "Close";
+    panel.scrollTop = 0;
+  }
+
+  function lockScroll(on) { root.classList.toggle("sheet-open", on); }
+
+  function openSheet(slug, from, animate) {
+    if (!projects[slug]) return;
+    build(slug);
+    current = slug;
+    if (dlg.open) { place(); return; } // another project while the sheet is open: swap the content
+    trigger = from || null;
+    lockScroll(true);
+    place();
+    dlg.showModal();
+    if (animate && trigger && !reduceMotion.matches && dlg.animate) {
+      var a = trigger.getBoundingClientRect();
+      var b = dlg.getBoundingClientRect();
+      var s = Math.max(a.width / b.width, 0.06);
+      dlg.animate([
+        { transform: "translate(" + (a.left - b.left) + "px," + (a.top - b.top) + "px) scale(" + s + ")", opacity: 0 },
+        { transform: "none", opacity: 1 }
+      ], { duration: 360, easing: "cubic-bezier(0.22, 1, 0.36, 1)" });
+    }
+  }
+
+  dlg.addEventListener("close", function () {
+    lockScroll(false);
+    var was = trigger;
+    current = null;
+    trigger = null;
+    if (!fromHistory && /^#./.test(location.hash) && projects[decodeURIComponent(location.hash.slice(1))]) {
+      if (history.state && history.state.sheet) history.back();
+      else history.replaceState(null, "", location.pathname + location.search);
+    }
+    if (was && document.contains(was)) was.focus();
+  });
+  closeBtn.addEventListener("click", function () { dlg.close(); });
+  // a click on the backdrop (outside the sheet's box) closes it
+  dlg.addEventListener("click", function (e) {
+    if (e.target !== dlg) return;
+    var r = dlg.getBoundingClientRect();
+    if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) dlg.close();
+  });
+  window.addEventListener("resize", function () { if (dlg.open) place(); });
+
+  function slugFromHash() {
+    var id = location.hash.length > 1 ? decodeURIComponent(location.hash.slice(1)) : "";
+    return projects[id] ? id : null;
+  }
+  function syncFromHash() {
+    var slug = slugFromHash();
+    if (slug) {
+      if (!dlg.open || current !== slug) openSheet(slug, null, false);
+    } else if (dlg.open) {
+      fromHistory = true;
+      dlg.close();
+      fromHistory = false;
+    }
+  }
+  window.addEventListener("popstate", syncFromHash);
+  window.addEventListener("hashchange", syncFromHash);
+
+  // every link to a project opens the sheet and writes the project into the URL
+  document.addEventListener("click", function (e) {
+    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    var link = e.target.closest && e.target.closest("a[href^='#']");
+    if (!link || link.closest("#projekt-details")) return;
+    var slug = slugOf(link);
+    if (!slug) return;
+    e.preventDefault();
+    history.pushState({ sheet: 1 }, "", "#" + slug);
+    // keyboard activation reports detail 0: no zoom animation for it
+    openSheet(slug, link, e.detail > 0);
+  });
+
+  /* --- folders (employers and clients) --- */
+  var screenEl = document.getElementById("screen");
+  var folderPanel = null;
+  var folderTrigger = null;
+
+  function closeFolder() {
+    if (!folderPanel || folderPanel.hidden) return;
+    folderPanel.hidden = true;
+    Array.prototype.forEach.call(screenEl.children, function (c) { c.inert = false; });
+    if (folderTrigger) {
+      folderTrigger.setAttribute("aria-expanded", "false");
+      folderTrigger.focus();
+    }
+    folderTrigger = null;
+  }
+
+  function openFolder(btn) {
+    var job = document.getElementById(btn.getAttribute("data-job"));
+    if (!job) return;
+    if (!folderPanel) {
+      folderPanel = document.createElement("div");
+      folderPanel.className = "fopen";
+      folderPanel.id = "folder-panel";
+      folderPanel.hidden = true;
+      folderPanel.setAttribute("role", "group");
+      screenEl.appendChild(folderPanel);
+      folderPanel.addEventListener("keydown", function (e) { if (e.key === "Escape") { e.stopPropagation(); closeFolder(); } });
+    }
+    folderPanel.textContent = "";
+    var h = document.createElement("h3");
+    h.id = "folder-title";
+    h.innerHTML = job.querySelector("h3").innerHTML;
+    var meta = document.createElement("p");
+    meta.className = "mono";
+    meta.textContent = job.querySelector(".job__date").textContent + " · " + job.querySelector(".job__role").textContent;
+    var text = document.createElement("p");
+    text.className = "job__text";
+    text.textContent = job.querySelector(".job__text").textContent;
+    var box = document.createElement("div");
+    box.className = "box";
+    Array.prototype.forEach.call(job.querySelectorAll(".apps a"), function (a) { box.appendChild(a.cloneNode(true)); });
+    var close = document.createElement("button");
+    close.type = "button";
+    close.className = "btn";
+    close.textContent = isDe() ? "Ordner schließen" : "Close folder";
+    close.addEventListener("click", closeFolder);
+    folderPanel.setAttribute("aria-labelledby", "folder-title");
+    [h, meta, text, box, close].forEach(function (n) { folderPanel.appendChild(n); });
+
+    Array.prototype.forEach.call(screenEl.children, function (c) { if (c !== folderPanel) c.inert = true; });
+    folderPanel.hidden = false;
+    folderTrigger = btn;
+    btn.setAttribute("aria-expanded", "true");
+    close.focus();
+  }
+
+  // folders are links to their job row without script; with script they are buttons
+  Array.prototype.forEach.call(document.querySelectorAll("a.folder"), function (a) {
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = a.className;
+    b.setAttribute("data-job", a.getAttribute("data-job"));
+    b.setAttribute("aria-expanded", "false");
+    b.setAttribute("aria-controls", "folder-panel");
+    while (a.firstChild) b.appendChild(a.firstChild);
+    a.parentNode.replaceChild(b, a);
+    b.addEventListener("click", function () { openFolder(b); });
+  });
+
+  syncFromHash();
 })();
