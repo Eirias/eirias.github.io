@@ -165,7 +165,7 @@ img.ico.shot { object-position: top center; }
 /* open folder: a panel inside the device */
 .fopen {
   position: absolute; inset: 0; z-index: 5; overflow: auto; overscroll-behavior: contain;
-  display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
+  display: flex; flex-direction: column; align-items: center; justify-content: flex-start; justify-content: safe center; text-align: center;
   padding: 20px; background: rgba(224,228,212,.88); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
 }
 .fopen[hidden] { display: none; }
@@ -175,6 +175,9 @@ img.ico.shot { object-position: top center; }
 .fopen .box { margin-top: 20px; width: min(560px, 100%); padding: 28px 24px 24px; border-radius: 32px; background: rgba(255,253,248,.8); box-shadow: 0 0 0 1px rgba(43,43,43,.08); display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px 12px; }
 .fopen .box .ico { width: 76px; height: 76px; }
 .fopen .box .n { font-size: 14px; }
+/* big folders (7 apps and more): four columns and smaller icons so the folder fits the screen */
+.fopen .box:has(> :nth-child(7)) { width: min(680px, 100%); grid-template-columns: repeat(4, 1fr); gap: 14px 10px; padding: 20px 18px 18px; }
+.fopen .box:has(> :nth-child(7)) .ico { width: 64px; height: 64px; }
 .fopen .btn { margin-top: 16px; background: rgba(255,253,248,.7); }
 
 /* ───────────── sections below the device ───────────── */
