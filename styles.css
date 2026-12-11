@@ -117,7 +117,7 @@ img { max-width: 100%; }
 }
 .ipad::before { content: ""; position: absolute; top: 5px; left: 50%; width: 5px; height: 5px; margin-left: -2px; border-radius: 50%; background: #34342f; }
 .screen {
-  position: relative; flex: 1; min-width: 0; border-radius: 22px; overflow: hidden;
+  position: relative; flex: 1; min-width: 0; min-height: max-content; border-radius: 22px; overflow: hidden;
   display: flex; flex-direction: column; padding: 26px 48px 22px;
   background: linear-gradient(165deg, #e6e9da 0%, #d3d9c3 100%);
 }
@@ -140,7 +140,7 @@ img.ico.shot { object-position: top center; }
 .own .ico { width: 104px; height: 104px; box-shadow: 0 0 0 1px rgba(0,0,0,.12), 0 6px 14px rgba(43,43,43,.18); }
 .own .mono { white-space: nowrap; }
 
-.folders { display: grid; grid-template-columns: 1fr 1fr 1.45fr 1fr 1fr 1fr 1fr; gap: 4px; }
+.folders { display: grid; grid-template-columns: 1fr 1fr 1.45fr 1fr 1fr 1fr 1fr; gap: 4px; margin-bottom: 14px; }
 .folders .n { font-size: 13px; white-space: nowrap; }
 .folders .t { display: flex; flex-direction: column; align-items: center; gap: 2px; }
 .fold {
